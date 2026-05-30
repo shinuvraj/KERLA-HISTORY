@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GURU PLUS K-TET  Mock TEST KERALA HISTORY</title>
+  <style>
+  /* Base Reset & Mobile-First Variables */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --primary-color: #1B7A4A;
+    --primary-light: #E6F7EF;
+    --primary-dark: #145C37;
+    --accent-color: #5DDBA3;
+    --success-color: #1D9E75;
+    --success-bg: #EAF3DE;
+    --error-color: #E24B4A;
+    --error-bg: #FCEBEB;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --border-color: #E2E8F0;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0F2027 0%, #203A43 40%, #2C5364 100%);
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Modified for Full Screen Mobile Display */
+  #app {
+    padding: 10px;
+    width: 100%;
+    max-width: 600px; /* Allows flexibility on tablets while remaining full screen on phones */
+    margin: 0 auto;
+  }
+
+  /* Header/Top Bar Card */
+  .top-bar {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    color: #fff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .top-row:last-of-type {
+    margin-bottom: 4px;
+  }
+
+  .quiz-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #A8DFC4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+  }
+
+  .q-badge {
+    background: #25A865;
+    color: #E6F7EF;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-dark);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .timer-txt {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-txt.red {
+    color: #F09595;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+  }
+
+  .prog-wrap {
+    height: 6px;
+    background: var(--primary-dark);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  /* Question Layout */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-num {
+    font-size: 11px;
+    color: var(--primary-color);
+    font-weight: 600;
+    background: var(--primary-light);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  /* Options Layout */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: #fff;
+    transition: all 0.15s ease;
+    min-height: 48px;
+  }
+
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .opt-key.A { background: #E6F1FB; color: #0C447C; }
+  .opt-key.B { background: #FAEEDA; color: #633806; }
+  .opt-key.C { background: #FBEAF0; color: #72243E; }
+  .opt-key.D { background: #EAF3DE; color: #27500A; }
+
+  .opt-txt {
+    font-size: 13.5px;
+    color: var(--text-main);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Interactive States */
+  .opt.unanswered:active {
+    background: var(--primary-light);
+    border-color: #6FD4A8;
+  }
+
+  .opt.correct-ans {
+    border-color: var(--success-color);
+    background: var(--success-bg);
+    pointer-events: none;
+  }
+  .opt.correct-ans .opt-key {
+    background: var(--success-color);
+    color: #fff;
+  }
+  .opt.correct-ans .opt-txt {
+    color: #085041;
+    font-weight: 600;
+  }
+
+  .opt.wrong-ans {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+    pointer-events: none;
+  }
+  .opt.wrong-ans .opt-key {
+    background: var(--error-color);
+    color: #fff;
+  }
+  .opt.wrong-ans .opt-txt {
+    color: #791F1F;
+  }
+
+  .opt.neutral-locked {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Explanations block */
+  .exp-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: inset 2px 0 0px rgba(0,0,0,0.1);
+  }
+
+  .exp-box.correct {
+    background: var(--success-bg);
+    border: 1px solid #5DCAA5;
+    color: #085041;
+  }
+
+  .exp-box.wrong {
+    background: var(--error-bg);
+    border: 1px solid #F09595;
+    color: #791F1F;
+  }
+
+  .exp-label {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Action Navigation Buttons */
+  .nav {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 14px; /* Slightly taller for easier thumb action */
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-next {
+    background: var(--primary-color);
+    color: #fff;
+  }
+
+  .btn-back {
+    background: #EDF2F7;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+  }
+
+  /* Result Dashboards */
+  .result-top {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 24px 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .score-ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  .score-big {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .score-sub {
+    font-size: 12px;
+    color: #A8DFC4;
+    margin-top: 2px;
+  }
+
+  .result-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-sub {
+    font-size: 13px;
+    color: #A8DFC4;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .alt-msg {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .stat-c {
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .stat-c.green { background: var(--success-bg); }
+  .stat-c.red { background: var(--error-bg); }
+  .stat-c.gray { background: #EDF2F7; }
+
+  .stat-n {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .stat-c.green .stat-n { color: var(--success-color); }
+  .stat-c.red .stat-n { color: var(--error-color); }
+  .stat-c.gray .stat-n { color: var(--text-main); }
+
+  .stat-l {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Review Cards Section */
+  .review-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 16px 0 8px;
+    padding-left: 2px;
+  }
+
+  .r-card {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .r-card.rc { border-left: 4px solid var(--success-color); }
+  .r-card.rw { border-left: 4px solid var(--error-color); }
+  .r-card.rs { border-left: 4px solid var(--text-muted); }
+
+  .r-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .r-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  .r-badge.rc { background: var(--success-bg); color: #27500A; }
+  .r-badge.rw { background: var(--error-bg); color: #791F1F; }
+  .r-badge.rs { background: #EDF2F7; color: var(--text-muted); }
+
+  .r-qnum {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .r-qtxt {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .r-ans {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .r-ans.correct { background: var(--success-bg); color: #085041; }
+  .r-ans.wrong { background: var(--error-bg); color: #791F1F; }
+
+  .r-exp {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--border-color);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+
+  .restart-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Minor view tweaks for super narrow screens */
+  @media(max-width: 350px) {
+    .quiz-title { font-size: 11px; }
+    .timer-txt { font-size: 16px; }
+    .opt-txt { font-size: 12.5px; }
+  }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="view"></div>
+</div>
+
+<script>
+const Q=[
+  {q:"In the administrative setup of the Perumals of Mahodayapuram, what was the correct hierarchical order?",o:["Nadu → Ur → Kudi","Ur → Kudi → Nadu","Kudi → Ur → Nadu","Kudi → Nadu → Ur"],a:2,e:"The hierarchical order started from the basic household unit Kudi, advancing to the settlement block Ur, up to the provincial division Nadu."},
+  {q:"The centralized political authority of the Perumals came to an end by the beginning of which century?",o:["10th Century CE","11th Century CE","12th Century CE","13th Century CE"],a:2,e:"The uniform, centralized kingship system under the Perumal line fractured and collapsed by the start of the 12th Century CE."},
+  {q:"What was the name of the official royal representative who looked after administrative affairs under the Perumal rulers?",o:["Koyiladhikarikal","Naduvazhi","Ooralar","Kudipathi"],a:0,e:"The Koyiladhikarikal acted as the primary administrative lieutenant and royal proxy representing the central Perumal authority."},
+  {q:"Which council of Brahmins assisted the Perumal kings?",o:["Sabha","Naluthali","Kootam","Nagaram"],a:1,e:"The Naluthali was a specific advisory council representing four prestigious Brahmin temples that assisted the Perumals in governance affairs."},
+  {q:"The centralized military force maintained by the Perumals was known as:",o:["Chaver Pada","Lokaru","Arisippadijanam","Ayiram"],a:3,e:"The standing core military regiment under the immediate command of the central Perumal authority was called the Ayiram (The Thousand)."},
+  {q:"Regional ruling houses that emerged after the Perumals were called:",o:["Salas","Swaroopams","Podiyils","Angadies"],a:1,e:"Following the decline of centralized rule, autonomous local political entities and lineages known as Swaroopams gained total control."},
+  {q:"Which pair is correctly matched?",o:["Nediyiruppu – Venadu","Perumpadappu – Kochi","Kola – Eranadu","Thrippapur – Chirakkal"],a:1,e:"Perumpadappu Swaroopam is the historical ruling dynasty of the Kochi kingdom, making it the only correctly matched option."},
+  {q:"Nediyiruppu Swaroopam developed in:",o:["Valluvanadu","Kolathunadu","Eranadu","Polanadu"],a:2,e:"The Nediyiruppu Swaroopam (the dynasty of the Zamorins of Calicut) originally took root and expanded outward from the Eranadu region."},
+  {q:"The military unit of Nediyiruppu Swaroopam was:",o:["Padamalanayanmar","Lokaru","Arisippadijanam","Chaver Pada"],a:1,e:"The dedicated local standing martial militia serving the Nediyiruppu Swaroopam was designated as the Lokaru."},
+  {q:"The inheritance system followed by Swaroopams was:",o:["Makkathayam","Patriliny","Primogeniture","Marumakkathayam"],a:3,e:"Mereditary successions and familial lines in medieval Kerala Swaroopams strictly adhered to Marumakkathayam (matrilineal descent)."},
+  {q:"Which land tenure involved a security deposit to the Janmi?",o:["Verumpattam","Panayapattam (Kanam)","Cherikkal","Kudikidappu"],a:1,e:"Panayapattam or Kanam required the working tenant to advance an asset or finance-based security deposit to the landholding Janmi."},
+  {q:"Land directly owned by Naduvazhis was called:",o:["Devaswam","Brahmaswam","Cherikkal","Kanam"],a:2,e:"Cherikkal denotes the private, directly managed crown lands held exclusively by royal chieftains or regional Naduvazhis."},
+  {q:"Who were the Ooralars?",o:["Intermediate tenants","Labourers","Owners of Devaswam lands","Tax collectors"],a:2,e:"Ooralars were the powerful elite community trustees exercising corporate management and ownership over Devaswam (temple property) lands."},
+  {q:"Intermediate tenants were called:",o:["Karalars","Adiyalars","Kudipathis","Koyiladhikarikal"],a:0,e:"Karalars acted as intermediate agricultural lessees holding cultivation contracts underneath the land-owning temple authorities or Janmis."},
+  {q:"Which tenure required no security deposit?",o:["Otti","Verumpattam","Panayapattam","Janmam"],a:1,e:"Verumpattam was a simple, temporary crop-sharing tenancy agreement where the cultivator was not forced to advance a prior security deposit."},
+  {q:"Kuzhikanam was:",o:["Temple tax","Export duty","Land tax rebate","Security deposit"],a:2,e:"Kuzhikanam operated functionally as a land tenure concession or development rebate granted to incentivize planting and reclaiming barren land."},
+  {q:"Landless agricultural workers were called:",o:["Karalars","Adiyalars","Ooralars","Kudiyans"],a:1,e:"Adiyalars were bonded, landless agricultural workers entirely dependent upon and tied down to the estates of medieval landlords."},
+  {q:"Which guilds regulated trade in medieval Kerala?",o:["Ayyavole and Nagaram","Anchuvannam and Manigramam","Uralar and Sabhai","Valanjiyar and Nanadesi"],a:1,e:"Anchuvannam and Manigramam were the premier autonomous merchant guilds that controlled maritime and domestic commerce across medieval Kerala ports."},
+  {q:"Which document mentions Joseph Rabban?",o:["Tarisappalli Copper Plate","Jewish Copper Plate","Vazhappally Inscription","Thrikodithanam Inscription"],a:1,e:"The historic Jewish Copper Plate Grant (1000 CE) details special commercial privileges bestowed upon Jewish leader Joseph Rabban by Bhaskara Ravi Varman."},
+  {q:"Tarisappalli Copper Plate belongs to the reign of:",o:["Bhaskara Ravi","Sthanu Ravi","Rama Kulasekhara","Rajashekhara"],a:1,e:"The Tarisappalli Copper Plate deed was granted to the church at Quilon in the year 849 CE during the reign of Perumal ruler Sthanu Ravi Varma."},
+  {q:"Kerala’s maritime trade was dominated by:",o:["Romans and Greeks","Arabs and Chinese","Persians and Turks","French and English"],a:1,e:"During the core medieval era, international oceanic commerce across the Kerala coastline was governed primarily by Arab and Chinese shipping syndicates."},
+  {q:"Which script was widely used from the 9th–14th centuries?",o:["Grantha","Brahmi","Vattezhuthu","Kolezhuthu"],a:2,e:"Vattezhuthu was the dominant epigraphical round script utilized for writing public proclamations, grants, and documents across early and medieval Kerala."},
+  {q:"Muzhikkulam Kacham was:",o:["Military manual","Trade agreement","Legal and social code","Art style"],a:2,e:"Muzhikkulam Kacham was a standard normative regulatory code that set strict legal, institutional, and social benchmarks for temple land tenures."},
+  {q:"Traditional customs regulating society were called:",o:["Maryada","Keezhmaryada","Kacham","Kootam"],a:1,e:"Keezhmaryada refers to deep-seated hereditary conventions, custom laws, and traditional moral precedents that dictated day-to-day social interactions."},
+  {q:"Which is an example of Maryada?",o:["Janmam","Kanam","Thozhilmaryada","Pattam"],a:2,e:"Thozhilmaryada represents the code of conduct, ethics, and practices specialized within vocational guilds or professional castes."},
+  {q:"Judicial ordeals were called:",o:["Tests of Truth","Keezhmaryada Trials","Sabha Trials","Kacham Trials"],a:0,e:"When normal evidence lacked, judicial systems relied on severe 'Tests of Truth'—physical trials by ordeal to check an accused person's innocence."},
+  {q:"The famous fire ordeal was conducted at:",o:["Guruvayur","Padmanabhaswamy","Suchindram","Vaikom"],a:2,e:"The Suchindram temple became legendary for holding the 'Kaimukku' trial by ordeal, where suspects dipped hands in boiling oil to show truthfulness."},
+  {q:"Which 11th-century scholar mentioned the ports of Kerala in his famous work Kitab-ul-Hind?",o:["Ibn Battuta","Al-Beruni","Abdur Razzaq","Marco Polo"],a:1,e:"Al-Beruni, the 11th-century Persian scholar, left valuable documentation concerning trade and geographic features along the Malabar coast in Kitab-ul-Hind."},
+  {q:"Which Persian traveller described Kerala ports?",o:["Fa-Hien","Hiuen Tsang","Abdur Razzaq","Nicolo Conti"],a:2,e:"Kamal-ud-din Abdur Razzaq visited Kozhikode in 1442 CE as an ambassador from Persia and recorded exhaustive accounts of the harbor's trade scale."},
+  {q:"Who wrote Tuhafatul Mujahideen?",o:["Athula","Sheikh Sainuddin Makhdoom","Khasi Muhammad","Arnos Pathiri"],a:1,e:"Tuhfat al-Mujahidin, the earliest comprehensive historical chronicle of Kerala, was authored in Arabic by Sheikh Sainuddin Makhdoom II."},
+  {q:"Malayalam developed under the influence of:",o:["Kannada and Telugu","Tamil and Sanskrit","Arabic and Prakrit","Sanskrit and Tulu"],a:1,e:"The distinct identity of the Malayalam language bloomed primarily due to structural interactions between its native Dravidian Tamil roots and heavy classical Sanskrit vocabulary infusion."},
+  {q:"The earliest Malayalam literary masterpiece is:",o:["Krishnagatha","Ramacharitham","Unnuneelisandesam","Puthanpana"],a:1,e:"Ramacharitham, composed around the 12th century by Cheeraman, represents the earliest surviving full-length milestone work in early Malayalam verse."},
+  {q:"Which script was used along with Vattezhuthu?",o:["Kolezhuthu","Devanagari","Kharosthi","Kadamba"],a:0,e:"Kolezhuthu, an offshoot variety of the Vattezhuthu script family, was regularly used alongside it for accounts and general state business records."},
+  {q:"The literary style mixing Sanskrit and Malayalam is:",o:["Kilippattu","Champu","Manipravalam","Thullal"],a:2,e:"Manipravalam is a hybrid linguistic literary device where authors structurally blend Sanskrit nouns/verbs with Malayalam words (like gems and corals)."},
+  {q:"Which is a Manipravalam work?",o:["Krishnagatha","Unnuneelisandesam","Adhyatma Ramayanam","Muhiyudheen Mala"],a:1,e:"Unnuneelisandesam is a famous 14th-century sandesa-kavya (messenger poem) written in pure classical Manipravalam style."},
+  {q:"Manipravalam declined by:",o:["14th century","15th century","16th century","17th century"],a:1,e:"The elite, highly artificial Manipravalam style faded in popularity by the 15th century as indigenous poetic models caught the public's eye."},
+  {q:"Athula authored:",o:["Ramacharitham","Mushakavamsakavyam","Krishnagatha","Puthanpana"],a:1,e:"The court poet Athula composed the Mushakavamsakavyam in the 11th century, providing a vital dynamic history of the local dynasty ruling North Malabar."},
+  {q:"Which Niranam poet wrote Ramayanam and Bhagavatham?",o:["Madhava Panicker","Rama Panicker (Kannassan)","Sankara Panicker","Ezhuthachan"],a:1,e:"Rama Panicker (Kannassan), the brightest mind among the Niranam poets, translated the Ramayana and Bhagavatham into a direct popular style."},
+  {q:"Who wrote Krishnagatha?",o:["Ezhuthachan","Cherusseri","Kunjan Nambiar","Ramapurathu Warrier"],a:1,e:"Cherusseri Namboothiri composed the narrative poem Krishnagatha in the 15th century under the patronage of the King of Kolathunadu."},
+  {q:"Ezhuthachan authored:",o:["Krishnagatha and Puthanpana","Adhyatma Ramayanam and Mahabharatam Kilippattu","Ramacharitham and Unnuneelisandesam","Muhiyudheen Mala and Kuchelavritham"],a:1,e:"Thunchaththu Ezhuthachan revolutionized modern Malayalam literature by rewriting Adhyatma Ramayanam and Mahabharatam using the accessible Kilippattu meter."},
+  {q:"Thullal was developed by:",o:["Ramapurathu Warrier","Kunjan Nambiar","Cherusseri","Arnos Pathiri"],a:1,e:"The satirical performance art genre known as Thullal was introduced by Kunjan Nambiar in the 18th century as a tool for sharp social criticism."},
+  {q:"Kuchelavritham Vanchipattu was written by:",o:["Kunjan Nambiar","Unnayi Warrier","Ramapurathu Warrier","Ezhuthachan"],a:2,e:"Ramapurathu Warrier structured the Kuchelavritham Vanchipattu (boat-song style) during a royal voyage with King Marthanda Varma."},
+  {q:"Aromal Chekavar and Thacholi Othenan belong to:",o:["Thekkan Pattukal","Vadakkan Pattukal","Thottam Pattukal","Pulluvan Pattukal"],a:1,e:"These legendary martial heroes are central to the Vadakkan Pattukal (Northern Ballads), which highlight the ancient combat traditions of Malabar."},
+  {q:"Muhiyudheen Mala belongs to:",o:["Manipravalam","Arabi-Malayalam","Kilippattu","Vanchipattu"],a:1,e:"Muhiyudheen Mala, composed by Qasi Muhammad in 1607, is a milestone devotional work written in Arabi-Malayalam script."},
+  {q:"Which Christian prose work was published in Rome?",o:["Puthanpana","Samkshepavedartham","Varthamana Pusthakam","Hortus Malabaricus"],a:1,e:"Samkshepavedartham (1772) was compiled by Father Clement and printed in Rome, making it the first full-length book printed in Malayalam characters."},
+  {q:"Who wrote Varthamana Pusthakam?",o:["Arnos Pathiri","Paremmakkal Thoma Kathanar","Angelos Francis","Clement Pianius"],a:1,e:"Varthamana Pusthakam, written by Paremmakkal Thoma Kathanar in the late 18th century, stands as the first travelogue in an Indian tongue."},
+  {q:"Which arts were performed in Koothambalams?",o:["Theyyam, Thira, Mudiyettu","Koothu, Koodiyattam, Kathakali","Oppana, Margamkali, Chavittunadakam","Thullal, Padayani, Kakkarissi Natakam"],a:1,e:"Koothambalams are structural theater spaces within elite temples built specifically for classical performance arts like Chakyar Koothu and Koodiyattam."},
+  {q:"Premier institutions of higher learning were called:",o:["Pallies","Salas","Chanthas","Vayals"],a:1,e:"Salas were elite boarding academies attached to major temples that offered advanced training in philosophy, statecraft, and martial skills."},
+  {q:"Sangamagrama Madhava lived during:",o:["9th–10th centuries","11th–12th centuries","14th–15th centuries","17th–18th centuries"],a:2,e:"Sangamagrama Madhava, the pioneer mathematician who developed early calculus steps, flourished between the 14th and 15th centuries."},
+  {q:"Which event accelerated British control over Malabar?",o:["Portuguese incursions","Dutch treaties","Mysorean invasions of Hyder Ali and Tipu Sultan","Maratha expeditions"],a:2,e:"The Mysorean Invasions fractured the old local chieftain system, driving Malabar's rulers into alliances that ended with British annexation in 1792."}
+];
+
+const KEYS=['A','B','C','D'];
+let cur=0,ans=new Array(Q.length).fill(-1),done=new Array(Q.length).fill(false),tLeft=60,tmr=null;
+
+function startTimer(){
+  clearInterval(tmr);
+  tLeft=60;
+  updTimer();
+  tmr=setInterval(()=>{
+    tLeft--;
+    updTimer();
+    if(tLeft<=0){
+      clearInterval(tmr);
+      autoAdv();
+    }
+  },1000);
+}
+
+function updTimer(){
+  const el=document.getElementById('tmr');
+  if(!el) return;
+  const mins=Math.floor(tLeft/60);
+  const secs=tLeft%60;
+  el.textContent=mins+':'+(secs<10?'0':'')+secs;
+  el.className='timer-txt'+(tLeft<=10?' red':'');
+}
+
+function autoAdv(){
+  if(cur<Q.length-1){
+    cur++;
+    render();
+  } else {
+    showResults();
+  }
+}
+
+function render(){
+  startTimer();
+  const q=Q[cur],pct=Math.round((cur/Q.length)*100);
+  const isD=done[cur],ua=ans[cur];
+  let optsHtml=q.o.map((o,i)=>{
+    let cls='opt';
+    if(isD){
+      if(i===q.a)cls+=' correct-ans';
+      else if(i===ua)cls+=' wrong-ans';
+      else cls+=' neutral-locked';
+    } else cls+=' unanswered';
+    return `<div class="${cls}" onclick="pick(${i})"><span class="opt-key ${KEYS[i]}">${KEYS[i]}</span><span class="opt-txt">${o}</span></div>`;
+  }).join('');
+
+  let expHtml='';
+  if(isD){
+    const ok=ua===q.a;
+    expHtml=`<div class="exp-box ${ok?'correct':'wrong'}"><div class="exp-label">${ok?'✓ Correct!':'✗ Incorrect'}</div>${q.e}</div>`;
+  }
+
+  const isLast=cur===Q.length-1;
+  document.getElementById('view').innerHTML=`
+  <div class="top-bar">
+    <div class="top-row"><span class="quiz-title">GURU PLUS K-TET KERALA HISTORY MOCK TEST</span><span class="q-badge">Q${cur+1}/${Q.length}</span></div>
+    <div class="top-row">
+      <div class="timer-pill"><span class="timer-txt" id="tmr">1:00</span></div>
+      <span style="font-size:11px;color:#A8DFC4;font-weight:500">1 mark each</span>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="q-card"><div class="q-num">Question ${cur+1}</div><div class="q-text">${q.q}</div></div>
+  <div class="opts">${optsHtml}</div>
+  ${expHtml}
+  <div class="nav">
+    ${cur>0?`<button class="btn btn-back" onclick="goBack()">← Back</button>`:''}
+    ${!isLast?`<button class="btn btn-next" onclick="goNext()">Next →</button>`:`<button class="btn btn-next" style="background:#1D9E75" onclick="showResults()">Submit</button>`}
+  </div>`;
+  updTimer();
+}
+
+function pick(i){
+  if(done[cur]) return;
+  ans[cur]=i;
+  done[cur]=true;
+  clearInterval(tmr); // Stops the running timer completely
+  render();           // Re-renders view and correctly initializes a fresh single timer structure
+}
+
+function goNext(){ clearInterval(tmr); if(cur<Q.length-1){cur++; render();}}
+function goBack(){ clearInterval(tmr); if(cur>0){cur--; render();}}
+
+function showResults(){
+  clearInterval(tmr);
+  let c=0,w=0,s=0;
+  ans.forEach((a,i)=>{if(a===-1)s++;else if(a===Q[i].a)c++;else w++;});
+  const pct=Math.round((c/Q.length)*100);
+  const grade=pct>=80?'Excellent!':pct>=60?'Good effort!':pct>=40?'Keep practising':'Keep going!';
+  let rev=Q.map((q,i)=>{
+    const ua=ans[i],isC=ua===q.a,isS=ua===-1;
+    const rc=isS?'rs':isC?'rc':'rw';
+    const bl=isS?'Skipped':isC?'Correct':'Wrong';
+    return `<div class="r-card ${rc}">
+      <div class="r-head"><span class="r-badge ${rc}">${bl}</span><span class="r-qnum">Q${i+1}</span></div>
+      <div class="r-qtxt">${q.q}</div>
+      ${!isS&&!isC?`<div class="r-ans wrong">Your answer: ${KEYS[ua]}. ${q.o[ua]}</div>`:''}
+      <div class="r-ans correct">Correct: ${KEYS[q.a]}. ${q.o[q.a]}</div>
+      <div class="r-exp">${q.e}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('view').innerHTML=`
+  <div class="result-top">
+    <div class="score-ring"><span class="score-big">${c}</span><span class="score-sub">/ ${Q.length}</span></div>
+    <div class="result-label">${grade}</div>
+    <div class="result-sub">${pct}% · ${c} correct out of ${Q.length}</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-c green"><div class="stat-n">${c}</div><div class="stat-l">Correct</div></div>
+    <div class="stat-c red"><div class="stat-n">${w}</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-c gray"><div class="stat-n">${s}</div><div class="stat-l">Skipped</div></div>
+  </div>
+  <div class="review-title">Full review</div>
+  ${rev}
+  <button class="restart-btn" onclick="restartQuiz()">Restart quiz</button>`;
+  window.scrollTo(0,0);
+}
+
+function restartQuiz(){cur=0;ans=new Array(Q.length).fill(-1);done=new Array(Q.length).fill(false);render();}
+render();
+</script>
+
+</body>
+</html>
+
+```
